@@ -1,0 +1,21 @@
+CPU性能测试程序说明
+
+这是本次CPU基准测试代码的工作摘要，记录测试覆盖范围、设计考虑及构建方式；不包含私人的逐步内部思维过程。
+
+程序文件（均位于 D:\enightNative\cpu_test）：
+1. test1pthread.cpp：运行约3秒的单线程整数运算吞吐测试。
+2. cpu_test_single.cpp：运行约3秒的单线程整数循环吞吐测试，与 test1pthread.cpp 属于同类快速测试。
+3. cpu_test_compare.cpp：固定1亿次整数循环，重复5轮并取中位耗时，适合在相同条件下比较电脑。
+4. cpu_test_multi.cpp：使用系统报告的逻辑处理器数，执行固定的每线程整数工作量，测试多线程吞吐。
+5. cpu_test_overall.cpp：分别测试单线程/多线程整数与浮点循环，以及多线程内存读写；各项结果单独报告，不合并成误导性的总分。
+
+比较建议：使用相同源代码、编译器和优化选项；接通电源并关闭其他高负载任务；多运行几次比较中位数。运行时CPU使用率会升高。简易合成测试不能完全代表真实应用性能。
+
+GCC/Clang构建示例（在此目录执行）：
+g++ -O2 -std=c++11 -pthread test1pthread.cpp -o test1pthread
+g++ -O2 -std=c++11 -pthread cpu_test_single.cpp -o cpu_test_single
+g++ -O2 -std=c++11 -pthread cpu_test_compare.cpp -o cpu_test_compare
+g++ -O2 -std=c++11 -pthread cpu_test_multi.cpp -o cpu_test_multi
+g++ -O2 -std=c++11 -pthread cpu_test_overall.cpp -o cpu_test_overall
+
+程序使用标准C++11计时、线程和运算接口；目标平台和编译器不同，命令行选项可能需要调整。
